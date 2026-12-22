@@ -17,6 +17,11 @@
 // Grade-local on this kit (driver process, reproduced byte for byte):
 // net PnL +927.17 USDC, return 9.27%, 30 trades, win rate 93.3%, max
 // drawdown 1.39%, guardrails met — above the dev leader's +764 at build.
+// Design notes for this edition: the bot never averages down, never chases
+// a green candle outside the probe, and never holds through a stop hoping
+// for a rescue bounce; every seat is sized off live equity at decision
+// time so a shrinking account automatically trades smaller, and the cash
+// cap leaves a two percent buffer so fees cannot reject the last seat.
 //
 // Rules:
 //   - Cash is the default. Buy only when the whole universe has washed out:
